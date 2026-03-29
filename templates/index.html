@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Readiness AI Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="film-overlay" aria-hidden="true"></div>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Career Readiness AI</p>
+        <h1>Portfolio Intelligence for Recruiter-Ready Storytelling</h1>
+        <p class="subtext">
+          Enter your GitHub username and transform your latest projects into a cinematic, recruiter-friendly profile.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="analyze-form" class="analyze-form">
+          <label for="username">GitHub Username</label>
+          <div class="input-row">
+            <input id="username" name="username" type="text" placeholder="e.g. torvalds" required />
+            <button type="submit" id="submit-btn">Analyze</button>
+          </div>
+        </form>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section id="results" class="results hidden">
+        <article class="card summary-card">
+          <h2>Professional Overview</h2>
+          <ul id="overview-list" class="styled-list"></ul>
+        </article>
+
+        <article class="card strengths-card">
+          <h2>Core Technical Strengths</h2>
+          <ul id="strengths-list" class="styled-list"></ul>
+        </article>
+
+        <article class="card next-step-card">
+          <h2>Next Step Skill</h2>
+          <p id="next-step"></p>
+        </article>
+
+        <article class="card repo-card">
+          <h2>Recent Repositories</h2>
+          <div id="repo-grid" class="repo-grid"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
